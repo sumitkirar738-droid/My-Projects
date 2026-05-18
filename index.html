@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CertiChain — AI-Powered Certificate Verification</title>
+  <meta name="description" content="Verify certificates instantly with AI-powered tamper detection and blockchain trust scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="javascript:void(0)" class="logo" onclick="showPage('landing')">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">CertiChain</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="javascript:void(0)" onclick="showPage('landing')" data-page="landing">Home</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('upload')" data-page="upload">Upload</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('dashboard')" data-page="dashboard">Dashboard</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('verify')" data-page="verify">Verify</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('report')" data-page="report">Report</a></li>
+      </ul>
+      <a href="javascript:void(0)" class="btn-nav" onclick="showPage('upload')">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- PAGE: LANDING -->
+  <div id="page-landing" class="page active">
+    <section class="hero">
+      <div class="hero-badge">🔐 Powered by AI + Blockchain</div>
+      <h1 class="hero-title">Verify Certificates<br /><span class="gradient-text">Instantly with AI</span></h1>
+      <p class="hero-sub">CertiChain uses advanced AI to detect tampered, forged, or fraudulent certificates in seconds — giving recruiters and institutions unmatched trust.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('upload')">Upload Certificate</button>
+        <button class="btn-outline" onclick="showPage('verify')">Verify Now →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">98.7%</span><span class="stat-label">Detection Accuracy</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">2.4s</span><span class="stat-label">Avg. Verification Time</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Certificates Verified</span></div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="section-label">CORE FEATURES</div>
+      <h2 class="section-title">Everything you need to trust a certificate</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>AI Tamper Detection</h3>
+          <p>Deep learning models scan pixel-level anomalies to detect forgeries and alterations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Authenticity Scoring</h3>
+          <p>Get a 0–100 trust score with a detailed breakdown of all verification checks.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>QR / ID Verification</h3>
+          <p>Paste a certificate ID or scan a QR code to instantly pull verified records.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Recruiter Dashboard</h3>
+          <p>Manage, review, and export certificate verification results from one clean dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="coming-soon-section">
+      <div class="section-label">COMING SOON</div>
+      <h2 class="section-title">The future of certificate trust</h2>
+      <div class="cs-grid">
+        <div class="cs-card"><span class="cs-tag">Soon</span><h4>Fraud Pattern Intelligence</h4><p>Cross-institution pattern analysis to detect coordinated fraud rings.</p></div>
+        <div class="cs-card"><span class="cs-tag">Soon</span><h4>Candidate Trust Score</h4><p>Holistic scoring across all submitted credentials for a single candidate.</p></div>
+        <div class="cs-card"><span class="cs-tag">Soon</span><h4>Blockchain Verification</h4><p>Immutable on-chain certificate anchoring for permanent proof of authenticity.</p></div>
+        <div class="cs-card"><span class="cs-tag">Soon</span><h4>Public Verification Portal</h4><p>A shareable link for candidates to let anyone verify their certificates.</p></div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to verify your first certificate?</h2>
+      <p>Join thousands of recruiters and institutions already using CertiChain.</p>
+      <button class="btn-primary large" onclick="showPage('upload')">Start Verifying Free →</button>
+    </section>
+  </div>
+
+  <!-- PAGE: UPLOAD & ANALYSIS -->
+  <div id="page-upload" class="page">
+    <div class="page-header">
+      <h1>Upload & Analyze</h1>
+      <p>Drag and drop or browse your certificate file for instant AI analysis.</p>
+    </div>
+    <div class="upload-layout">
+      <div class="upload-left">
+        <div class="drop-zone" id="dropZone" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept=".pdf,.jpg,.png,.jpeg" style="display:none" onchange="handleFile(event)" />
+          <div class="drop-icon">📄</div>
+          <p class="drop-title">Drop your certificate here</p>
+          <p class="drop-sub">Supports PDF, PNG, JPG — Max 10MB</p>
+          <button type="button" class="btn-outline small" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">Browse Files</button>
+        </div>
+        <div class="upload-preview" id="uploadPreview" style="display:none">
+          <div class="preview-header">
+            <span class="preview-name" id="previewName">certificate.pdf</span>
+            <button class="btn-remove" onclick="resetUpload()">✕ Remove</button>
+          </div>
+          <div class="preview-thumb" id="previewThumb">
+            <div class="thumb-placeholder">
+              <span>📄</span>
+              <p id="previewFileName">certificate.pdf</p>
+            </div>
+          </div>
+          <button class="btn-primary full" id="analyzeBtn" onclick="runAnalysis()">Analyze Certificate</button>
+          <p class="upload-status" id="uploadStatus"></p>
+        </div>
+      </div>
+      <div class="upload-right">
+        <div class="analysis-panel" id="analysisPanel">
+          <div class="panel-empty" id="panelEmpty">
+            <div class="empty-icon">🔬</div>
+            <p>Upload a certificate to see analysis results here.</p>
+          </div>
+          <div class="panel-loading" id="panelLoading" style="display:none">
+            <div class="spinner"></div>
+            <p>Analyzing certificate…</p>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <p class="progress-label" id="progressLabel">Running AI models…</p>
+          </div>
+          <div class="panel-results" id="panelResults" style="display:none">
+            <h3 class="results-title">Analysis Complete</h3>
+
+            <!-- Score row: ring + verdict stacked -->
+            <div class="result-score-row">
+              <div class="score-ring-wrap">
+                <svg class="score-ring" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                  <circle cx="60" cy="60" r="50" class="ring-fill" id="ringFill" stroke-dasharray="314" stroke-dashoffset="47"/>
+                </svg>
+                <div class="score-center"><span class="score-num" id="scoreNum">85</span><span class="score-label">/ 100</span></div>
+              </div>
+              <div class="result-score-info">
+                <p class="score-verdict" id="scoreVerdict">✅ Certificate Appears Authentic</p>
+                <p id="analysisTimestamp" style="font-size:0.78rem;color:var(--muted);margin-top:6px;"></p>
+              </div>
+            </div>
+
+            <!-- AI Reasoning -->
+            <div class="ai-reasoning" id="aiReasoning" style="display:none">
+              <div class="ai-reasoning-header"><span class="ai-icon">🤖</span> AI Reasoning</div>
+              <p class="ai-reasoning-text" id="aiReasoningText"></p>
+            </div>
+
+            <!-- Integrity checks -->
+            <div class="result-checks">
+              <div class="check-item pass"><span>✓</span> Digital signature intact</div>
+              <div class="check-item pass"><span>✓</span> Metadata consistent</div>
+              <div class="check-item pass"><span>✓</span> Font patterns normal</div>
+              <div class="check-item warn"><span>⚠</span> Minor pixel anomaly detected</div>
+            </div>
+
+            <!-- Heatmap -->
+            <div class="tamper-viz">
+              <p class="viz-label">Tamper Detection Heatmap</p>
+              <div class="heatmap-wrap">
+                <div class="heatmap-doc">
+                  <div class="heatmap-region low" style="top:12%;left:5%;width:90%;height:15%"></div>
+                  <div class="heatmap-region low" style="top:30%;left:5%;width:60%;height:10%"></div>
+                  <div class="heatmap-region high" style="top:55%;left:50%;width:35%;height:12%"></div>
+                  <div class="heatmap-region low" style="top:72%;left:5%;width:80%;height:10%"></div>
+                  <span class="heatmap-label">⚠ Anomaly</span>
+                </div>
+              </div>
+              <div class="heatmap-legend">
+                <span class="leg low">Low Risk</span>
+                <span class="leg high">Anomaly</span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+              <button class="btn-primary" onclick="showPage('report')">View Full Report</button>
+              <button class="btn-outline" onclick="showPage('dashboard')">Go to Dashboard</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: RECRUITER DASHBOARD -->
+  <div id="page-dashboard" class="page">
+    <div class="page-header">
+      <h1>Recruiter Dashboard</h1>
+      <p>Manage and review all certificate verifications in one place.</p>
+    </div>
+    <div class="dash-stats">
+      <div class="dash-stat-card"><span class="ds-num" id="dsTotal">24</span><span class="ds-label">Total Verified</span></div>
+      <div class="dash-stat-card"><span class="ds-num green" id="dsAuth">21</span><span class="ds-label">Authentic</span></div>
+      <div class="dash-stat-card"><span class="ds-num yellow" id="dsSusp">2</span><span class="ds-label">Suspicious</span></div>
+      <div class="dash-stat-card"><span class="ds-num red" id="dsFlag">1</span><span class="ds-label">Flagged</span></div>
+    </div>
+    <div class="dash-layout">
+      <div class="dash-main">
+        <div class="dash-section-title">Recent Verifications</div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+      <div class="dash-side">
+        <div class="dash-card">
+          <h4>Quick Upload</h4>
+          <p>Upload a new certificate for instant verification.</p>
+          <button class="btn-primary full" onclick="showPage('upload')">Upload Certificate</button>
+        </div>
+        <div class="dash-card mt">
+          <h4>Quick Verify by ID</h4>
+          <input class="text-input" type="text" placeholder="Enter Certificate ID…" id="quickVerifyInput" />
+          <button class="btn-outline full mt-sm" onclick="quickVerify()">Verify →</button>
+        </div>
+        <div class="dash-card mt cs-notice">
+          <span class="cs-tag">Coming Soon</span>
+          <h4>Fraud Pattern Intelligence</h4>
+          <p>Cross-institution fraud detection across your verified pool.</p>
+        </div>
+        <div class="dash-card mt cs-notice">
+          <span class="cs-tag">Coming Soon</span>
+          <h4>Candidate Trust Score</h4>
+          <p>Holistic scoring across all candidate credentials.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: VERIFICATION -->
+  <div id="page-verify" class="page">
+    <div class="page-header">
+      <h1>Verify Certificate</h1>
+      <p>Enter a Certificate ID or scan a QR code to verify instantly.</p>
+    </div>
+    <div class="verify-layout">
+      <div class="verify-input-card">
+        <div class="verify-tabs">
+          <button class="vtab active" id="tab-id" onclick="switchTab('id')">Certificate ID</button>
+          <button class="vtab" id="tab-qr" onclick="switchTab('qr')">QR Code</button>
+        </div>
+        <div id="verify-id-panel">
+          <input class="text-input large" type="text" id="certIdInput" placeholder="Paste Certificate ID" />
+          <button class="btn-primary full mt" onclick="runVerify()">Verify Now</button>
+        </div>
+        <div id="verify-qr-panel" style="display:none">
+          <div class="qr-box">
+            <div class="qr-icon">📷</div>
+            <p>Point your camera at a certificate QR code</p>
+            <button class="btn-outline small">Open Camera</button>
+          </div>
+          <p class="qr-note">Camera-based QR scanning — Coming Soon on mobile</p>
+        </div>
+      </div>
+      <div class="verify-result-card" id="verifyResultCard" style="display:none">
+        <div class="verify-status valid" id="verifyStatusBadge">
+          <span class="status-icon" id="verifyStatusIcon">✅</span>
+          <span class="status-text" id="verifyStatusText">VERIFIED</span>
+        </div>
+        <div class="cert-details">
+          <div class="cert-detail-row"><span class="cd-label">Certificate ID</span><span class="cd-val" id="vCertId">—</span></div>
+          <div class="cert-detail-row"><span class="cd-label">Holder Name</span><span class="cd-val" id="vHolderName">—</span></div>
+          <div class="cert-detail-row"><span class="cd-label">Issued By</span><span class="cd-val" id="vIssuer">—</span></div>
+          <div class="cert-detail-row"><span class="cd-label">Issue Date</span><span class="cd-val" id="vIssueDate">—</span></div>
+          <div class="cert-detail-row"><span class="cd-label">Expiry</span><span class="cd-val">No Expiry</span></div>
+          <div class="cert-detail-row"><span class="cd-label">Authenticity Score</span><span class="cd-val score-green" id="vScore">—</span></div>
+          <div class="cert-detail-row"><span class="cd-label">Verified At</span><span class="cd-val" id="vVerifiedAt">—</span></div>
+        </div>
+        <div class="verify-qr-preview" id="vQrWrap" style="display:none">
+          <img id="vQrCode" alt="Certificate QR code" />
+          <p id="vQrText"></p>
+        </div>
+        <button class="btn-primary full mt" onclick="showPage('report')">View Full Report</button>
+      </div>
+      <div class="coming-soon-box">
+        <div class="cs-row"><span class="cs-tag">Coming Soon</span><span>Blockchain Verification — On-chain immutable proof</span></div>
+        <div class="cs-row"><span class="cs-tag">Coming Soon</span><span>Public Verification Portal — Shareable verification links</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: REPORT -->
+  <div id="page-report" class="page">
+    <div class="page-header">
+      <h1>Verification Report</h1>
+      <p>Select a certificate from upload, verify, or dashboard to view a live report.</p>
+    </div>
+    <div class="report-layout">
+      <div class="report-main">
+        <div class="report-card">
+          <div class="report-section-head">📋 Certificate Information</div>
+          <div class="report-grid">
+            <div class="rg-item"><span class="rg-label">Certificate ID</span><span class="rg-val" id="rCertId">—</span></div>
+            <div class="rg-item"><span class="rg-label">Holder Name</span><span class="rg-val" id="rName">—</span></div>
+            <div class="rg-item"><span class="rg-label">Certificate Type</span><span class="rg-val" id="rType">—</span></div>
+            <div class="rg-item"><span class="rg-label">Issuing Institution</span><span class="rg-val" id="rIssuer">—</span></div>
+            <div class="rg-item"><span class="rg-label">Issue Date</span><span class="rg-val" id="rIssueDate">—</span></div>
+            <div class="rg-item"><span class="rg-label">Uploaded File</span><span class="rg-val" id="rGrade">—</span></div>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-section-head">🎯 Authenticity Score</div>
+          <div class="auth-score-row">
+            <div class="score-ring-wrap small">
+              <svg class="score-ring" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                <circle cx="60" cy="60" r="50" class="ring-fill" id="reportRingFill" stroke-dasharray="314" stroke-dashoffset="25"/>
+              </svg>
+              <div class="score-center"><span class="score-num" id="rScore">—</span><span class="score-label">/ 100</span></div>
+            </div>
+            <div class="score-breakdown">
+              <div class="sb-item"><span class="sb-label">Digital Signature</span><div class="sb-bar"><div class="sb-fill" id="sbSigBar" style="width:100%"></div></div><span class="sb-val" id="sbSigVal">100</span></div>
+              <div class="sb-item"><span class="sb-label">Metadata Integrity</span><div class="sb-bar"><div class="sb-fill" id="sbMetaBar" style="width:95%"></div></div><span class="sb-val" id="sbMetaVal">95</span></div>
+              <div class="sb-item"><span class="sb-label">Font Consistency</span><div class="sb-bar"><div class="sb-fill" id="sbFontBar" style="width:88%"></div></div><span class="sb-val" id="sbFontVal">88</span></div>
+              <div class="sb-item"><span class="sb-label">Pixel Analysis</span><div class="sb-bar"><div class="sb-fill warn" id="sbPixelBar" style="width:72%"></div></div><span class="sb-val" id="sbPixelVal">72</span></div>
+              <div class="sb-item"><span class="sb-label">Layout Structure</span><div class="sb-bar"><div class="sb-fill" id="sbLayoutBar" style="width:96%"></div></div><span class="sb-val" id="sbLayoutVal">96</span></div>
+            </div>
+          </div>
+          <div class="ai-reasoning" id="rAiReasoning">
+            <div class="ai-reasoning-header"><span class="ai-icon">🤖</span> AI Reasoning</div>
+            <p class="ai-reasoning-text" id="rAiReasoningText">No analysis run yet.</p>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-section-head">🔬 Tamper Analysis</div>
+          <div class="tamper-summary">
+            <div class="tamper-badge safe" id="rTamperBadge">LOW RISK</div>
+            <p id="rTamperText">AI analysis detected <strong>1 minor anomaly</strong> in the bottom-right region of the document. This may be due to compression artifacts or a minor inconsistency in ink density. No strong indicators of intentional tampering were found.</p>
+          </div>
+          <div class="tamper-findings" id="rTamperFindings">
+            <div class="finding pass">✓ No metadata manipulation detected</div>
+            <div class="finding pass">✓ Digital watermark intact</div>
+            <div class="finding pass">✓ Signature region unmodified</div>
+            <div class="finding warn">⚠ Minor pixel deviation in bottom-right region (confidence: 72%)</div>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-section-head">✅ Verification Status</div>
+          <div class="final-status valid" id="rFinalStatus">
+            <span class="fs-icon" id="rFsIcon">✅</span>
+            <div>
+              <p class="fs-title" id="rFsTitle">Certificate Verified</p>
+              <p class="fs-sub" id="rFsSub">This certificate has been verified as authentic by CertiChain AI. The minor anomaly detected does not indicate intentional fraud.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="report-side">
+        <div class="report-meta-card">
+          <p class="rm-title">Report Details</p>
+          <div class="rm-row"><span>Report ID</span><span id="rReportId">—</span></div>
+          <div class="rm-row"><span>Generated</span><span id="rGenerated">—</span></div>
+          <div class="rm-row"><span>Certificate ID</span><span id="rCertIdMeta">—</span></div>
+          <div class="rm-row"><span>AI Model</span><span>CertiAI v2.1</span></div>
+        </div>
+        <div class="report-qr-card mt">
+          <p class="rm-title">Verification QR</p>
+          <img id="rQrCode" alt="Certificate QR code" style="display:none" />
+          <p id="rQrText">No certificate selected</p>
+        </div>
+        <button class="btn-primary full mt" onclick="window.print()">⬇ Download Report</button>
+        <button class="btn-outline full mt-sm" onclick="showPage('dashboard')">← Back to Dashboard</button>
+        <div class="report-cs-card mt">
+          <span class="cs-tag">Coming Soon</span>
+          <p>Blockchain Anchor — Immutable on-chain proof for this certificate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
